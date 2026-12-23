@@ -192,9 +192,9 @@ HostelHub-AI-Secure/
 
 ## 👨‍💻 Built by
 
-**[Your Name Here]**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your Name](https://linkedin.com/in/yourname)
+**RONAK THAKUR**
+- GitHub: https://github.com/Ronakthakur22
+- LinkedIn: https://www.linkedin.com/in/ronak-thakur-b043a6219/
 
 ## 📄 License
 
