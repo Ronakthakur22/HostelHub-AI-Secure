@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block title %}My Room & Profile{% endblock %}
+
+{% block content %}
+<div class="mb-24">
+  <div class="page-title">🛏️ My Room & Profile</div>
+  <div class="page-subtitle">Your details and room information</div>
+</div>
+
+<div class="grid-2 mb-24">
+  <div class="card">
+    <div class="card-header"><span class="card-title">👤 Profile</span></div>
+    <div class="card-body">
+      <div class="meal-row"><div class="meal-time">Name</div><div class="meal-item">{{ user.full_name }}</div></div>
+      <div class="meal-row"><div class="meal-time">Student ID</div><div class="meal-item">{{ student.student_code }}</div></div>
+      <div class="meal-row"><div class="meal-time">Email</div><div class="meal-item">{{ user.email }}</div></div>
+      <div class="meal-row"><div class="meal-time">Course</div><div class="meal-item">{{ student.course }} · {{ student.year }}</div></div>
+      <div class="meal-row"><div class="meal-time">Contact</div><div class="meal-item">{{ student.contact or "—" }}</div></div>
+      <div class="meal-row"><div class="meal-time">Joined</div><div class="meal-item">{{ student.join_date | d }}</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-title">🛏️ Room Details</span></div>
+    <div class="card-body">
+      {% if room %}
+      <div class="meal-row"><div class="meal-time">Room</div><div class="meal-item">{{ room.code }}</div></div>
+      <div class="meal-row"><div class="meal-time">Block / Floor</div><div class="meal-item">Block {{ room.block }} · {{ room.floor }}</div></div>
+      <div class="meal-row"><div class="meal-time">Type</div><div class="meal-item">{{ room.room_type }}</div></div>
+      <div class="meal-row"><div class="meal-time">Occupancy</div><div class="meal-item">{{ room.occupied }} of {{ room.capacity }} beds filled</div></div>
+      <div class="meal-row"><div class="meal-time">Facilities</div><div class="meal-item">{{ room.facility_list | join(", ") or "—" }}</div></div>
+      {% else %}
+      <div class="empty-state"><div class="empty-icon">🛏️</div><div class="empty-text">No room has been allocated to you yet. Please contact the hostel office.</div></div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="card" style="max-width:520px">
+  <div class="card-header"><span class="card-title">🔑 Change Password</span></div>
+  <div class="card-body">
+    <p id="pw-error" class="error-msg hidden" role="alert"></p>
+    <form id="password-form" novalidate>
+      <div class="form-group-page">
+        <label class="form-label" for="current-password">Current password</label>
+        <input class="form-input" type="password" id="current-password" autocomplete="current-password">
+      </div>
+      <div class="form-group-page">
+        <label class="form-label" for="new-password">New password</label>
+        <input class="form-input" type="password" id="new-password" autocomplete="new-password">
+        <div class="field-help">At least 8 characters with letters and numbers.</div>
+      </div>
+      <button class="btn btn-yellow" type="submit">Update Password</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/profile.js"></script>{% endblock %}

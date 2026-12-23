@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% block title %}Notices{% endblock %}
+
+{% block content %}
+<div class="flex-between mb-24">
+  <div>
+    <div class="page-title">📢 Notice Board</div>
+    <div class="page-subtitle">Publish and manage notices</div>
+  </div>
+  <button class="btn btn-yellow" type="button" data-open-modal="notice-modal">+ Post Notice</button>
+</div>
+
+{% for n in notices %}
+<div class="item-card{% if n.pinned %} pinned{% endif %}">
+  <div class="item-head">
+    <div>
+      <div class="item-title">{% if n.pinned %}📌 {% endif %}{{ n.title }}</div>
+      <div class="item-meta">{{ n.created_at | d }} · {{ n.posted_by }}</div>
+    </div>
+    <div class="badge-row">{% if n.audience == "admin" %}<span class="badge badge-info">🔒 Staff only</span>{% else %}<span class="badge badge-grey">Everyone</span>{% endif %}</div>
+  </div>
+  <div class="item-text">{{ n.body }}</div>
+  <div class="item-actions">
+    <button class="btn btn-outline btn-sm" type="button" data-toggle-pin data-id="{{ n.id }}">{% if n.pinned %}Unpin{% else %}📌 Pin{% endif %}</button>
+    <button class="btn btn-danger btn-sm" type="button" data-delete-notice data-id="{{ n.id }}" data-title="{{ n.title }}">Delete</button>
+  </div>
+</div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">📢</div><div class="empty-text">No notices yet.</div></div>
+{% endfor %}
+
+<div class="modal-overlay" id="notice-modal">
+  <div class="modal-box">
+    <div class="modal-title">📢 Post New Notice</div>
+    <p id="notice-error" class="error-msg hidden" role="alert"></p>
+    <form id="notice-form" novalidate>
+      <div class="form-group-page"><label class="form-label" for="notice-title">Notice Title *</label><input class="form-input" id="notice-title" maxlength="150" placeholder="e.g. Water Supply Interruption Tomorrow"></div>
+      <div class="form-group-page"><label class="form-label" for="notice-body">Notice Message *</label><textarea class="form-textarea" id="notice-body" maxlength="2000" placeholder="Write the complete notice. Be clear about dates and times."></textarea></div>
+      <div class="form-group-page"><label class="form-label" for="notice-audience">Who can see it?</label>
+        <select class="form-select" id="notice-audience"><option value="everyone">Everyone (students and admins)</option><option value="admin">Staff only (admins)</option></select></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+        <input type="checkbox" id="notice-pinned" style="width:16px;height:16px">
+        <label for="notice-pinned" style="font-size:14px">📌 Pin this notice (shows at top)</label>
+      </div>
+      <div class="modal-buttons">
+        <button class="btn btn-yellow" type="submit" style="flex:1">Post Notice</button>
+        <button class="btn btn-outline" type="button" data-close-modal>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/admin_notices.js"></script>{% endblock %}

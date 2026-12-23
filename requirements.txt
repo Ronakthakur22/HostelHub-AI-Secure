@@ -1,0 +1,11 @@
+# Runtime packages (versions are the ones the project was tested with)
+fastapi==0.168.1
+uvicorn==0.58.0
+SQLAlchemy==2.1.10
+Jinja2==3.1.6
+bcrypt==5.1.0
+python-dotenv==1.2.4
+httpx==0.29.0
+tzdata==2026.6
+# only needed when DATABASE_URL points to PostgreSQL
+psycopg2-binary>=2.9,<3

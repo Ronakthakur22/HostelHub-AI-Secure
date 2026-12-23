@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}HostelHub{% endblock %} - HostelHub</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu">☰</button>
+
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR (written once here, used by every page) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-brand-icon">🏠</span>
+      <span class="sidebar-brand-name">HostelHub</span>
+    </div>
+
+    <div class="sidebar-section-label">{% if user.role == "admin" %}Admin Panel{% else %}Menu{% endif %}</div>
+
+    {% for item in nav_items %}
+    <a class="nav-link{% if item.key == active %} active{% endif %}" href="{{ item.url }}">
+      <span class="nav-icon">{{ item.icon }}</span> {{ item.label }}
+    </a>
+    {% endfor %}
+
+    <div class="sidebar-footer">
+      <div class="user-info-box">
+        <div class="user-avatar{% if user.role == 'admin' %} admin{% endif %}">{{ user.full_name | initials }}</div>
+        <div>
+          <div class="user-name">{{ user.full_name }}</div>
+          <div class="user-role">{% if user.role == "admin" %}Warden / Admin{% else %}Student{% endif %}</div>
+        </div>
+      </div>
+      <button class="logout-btn" type="button" data-logout>Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/static/js/common.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HostelHub - Mess Menu</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Day selector tab buttons */
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    /* Each day tab button */
+    .day-tab {
+      padding: 9px 18px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background-color: white;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-grey);
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .day-tab:hover {
+      border-color: var(--yellow);
+      color: var(--dark);
+    }
+
+    /* Currently selected day tab */
+    .day-tab.active-tab {
+      background-color: var(--dark);
+      color: var(--cream);
+      border-color: var(--dark);
+    }
+
+    /* Today's tab gets a yellow border to highlight it */
+    .day-tab.today-tab {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      font-weight: 600;
+    }
+
+    /* If today's tab is also active */
+    .day-tab.today-tab.active-tab {
+      background-color: var(--yellow);
+      color: var(--dark);
+    }
+
+    /* 2x2 grid for meal cards */
+    .meal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    /* Dark week summary box */
+    .week-summary-box {
+      background-color: var(--dark);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .week-summary-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-brand-icon">🏠</span>
+      <span class="sidebar-brand-name">HostelHub</span>
+    </div>
+    <div class="sidebar-section-label">Menu</div>
+    <a class="nav-link" href="student-dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a class="nav-link" href="complaints.html"><span class="nav-icon">🛠️</span> My Complaints</a>
+    <a class="nav-link active" href="mess.html"><span class="nav-icon">🍽️</span> Mess Menu</a>
+    <a class="nav-link" href="notices.html"><span class="nav-icon">📢</span> Notices</a>
+    <div class="sidebar-footer">
+      <div class="user-info-box">
+        <div class="user-avatar" id="sidebar-avatar">RS</div>
+        <div>
+          <div class="user-name" id="sidebar-name">Loading...</div>
+          <div class="user-role" id="sidebar-role">Student</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="mb-24">
+      <div class="page-title">🍽️ Mess Menu</div>
+      <div class="page-subtitle">Weekly meal schedule — click a day to view</div>
+    </div>
+
+    <!-- Day selector tabs - JS fills this -->
+    <div class="day-tabs" id="day-tabs">
+      Loading days...
+    </div>
+
+    <!-- Meal cards for selected day - JS fills this -->
+    <div class="meal-grid" id="meal-cards">
+      Loading meals...
+    </div>
+
+    <!-- Full week summary box -->
+    <div class="week-summary-box">
+      <div class="week-summary-title">📅 Full Week at a Glance</div>
+      <!-- JS fills this -->
+      <div id="week-summary">Loading...</div>
+    </div>
+
+  </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // Load the mess page when it opens
+  loadMessMenu();
+</script>
+
+</body>
+</html>

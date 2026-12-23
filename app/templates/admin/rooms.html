@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block title %}Rooms{% endblock %}
+
+{% block content %}
+<div class="flex-between mb-24">
+  <div>
+    <div class="page-title">🛏️ Rooms</div>
+    <div class="page-subtitle">Room capacity and who lives where</div>
+  </div>
+  <button class="btn btn-yellow" type="button" data-open-modal="room-modal" data-new-room>+ Add Room</button>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Room</th><th>Block / Floor</th><th>Type</th><th>Occupancy</th><th>Facilities</th><th>Students</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for r in rooms %}
+        <tr>
+          <td><strong>{{ r.code }}</strong></td>
+          <td>Block {{ r.block }}<br><span class="text-sm text-grey">{{ r.floor }}</span></td>
+          <td>{{ r.room_type }}</td>
+          <td>
+            <span class="occupancy-bar"><span class="occupancy-fill{% if r.occupied >= r.capacity %} full{% endif %}" style="width:{{ (r.occupied / r.capacity * 100) | round | int }}%"></span></span>
+            {{ r.occupied }}/{{ r.capacity }}
+          </td>
+          <td>{{ r.facility_list | join(", ") or "—" }}</td>
+          <td class="text-sm">{% for s in r.students %}{{ s.user.full_name }}{% if not loop.last %}, {% endif %}{% else %}<span class="text-grey">Empty</span>{% endfor %}</td>
+          <td>
+            <button class="btn btn-outline btn-sm" type="button" data-edit-room
+              data-id="{{ r.id }}" data-code="{{ r.code }}" data-block="{{ r.block }}" data-floor="{{ r.floor }}"
+              data-capacity="{{ r.capacity }}" data-facilities="{{ r.facility_list | join(', ') }}">Edit</button>
+            <button class="btn btn-danger btn-sm" type="button" data-delete-room data-id="{{ r.id }}" data-code="{{ r.code }}">Delete</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7"><div class="empty-state"><div class="empty-icon">🛏️</div><div class="empty-text">No rooms yet. Add the first one.</div></div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" id="room-modal">
+  <div class="modal-box">
+    <div class="modal-title" id="room-modal-title">🛏️ Add Room</div>
+    <p id="room-error" class="error-msg hidden" role="alert"></p>
+    <form id="room-form" novalidate>
+      <input type="hidden" id="room-id">
+      <div class="form-group-page"><label class="form-label" for="room-code">Room Code *</label><input class="form-input" id="room-code" placeholder="e.g. A-104" maxlength="10"></div>
+      <div class="form-group-page"><label class="form-label" for="room-block">Block *</label><input class="form-input" id="room-block" placeholder="e.g. A" maxlength="5"></div>
+      <div class="form-group-page"><label class="form-label" for="room-floor">Floor *</label><input class="form-input" id="room-floor" placeholder="e.g. 1st Floor" maxlength="20"></div>
+      <div class="form-group-page"><label class="form-label" for="room-capacity">Capacity (1-6) *</label><input class="form-input" id="room-capacity" type="number" min="1" max="6" value="2"></div>
+      <div class="form-group-page"><label class="form-label" for="room-facilities">Facilities</label><input class="form-input" id="room-facilities" placeholder="AC, WiFi, TV"></div>
+      <div class="modal-buttons">
+        <button class="btn btn-yellow" type="submit" style="flex:1">Save Room</button>
+        <button class="btn btn-outline" type="button" data-close-modal>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/admin_rooms.js"></script>{% endblock %}

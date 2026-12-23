@@ -1,0 +1,22 @@
+# secrets
+.env
+
+# databases
+*.db
+*.sqlite3
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store
+
+# node (only used for the optional UI test)
+node_modules/
+backups/

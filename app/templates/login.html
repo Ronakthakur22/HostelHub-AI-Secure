@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HostelHub - Login</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<div class="login-page">
+
+  <div class="left-panel">
+    <div class="brand">
+      <span class="brand-icon">🏠</span>
+      <span class="brand-name">HostelHub</span>
+    </div>
+
+    <h1 class="left-title">Manage your hostel <br>the smart and secure way.</h1>
+    <p class="left-desc">
+      One platform for students and admins to handle rooms, complaints,
+      mess, notices and a safe AI assistant.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-number">🔒</div>
+        <div class="stat-label">Secure login</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">🤖</div>
+        <div class="stat-label">AI assistant</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">🛡️</div>
+        <div class="stat-label">Role based access</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <h2 class="form-title">Welcome back 👋</h2>
+    <p class="form-subtitle">Sign in to your account</p>
+
+    <p id="error-msg" class="error-msg hidden" role="alert"></p>
+
+    <form class="login-form" id="login-form" novalidate>
+      <div class="form-group">
+        <label for="email-input">Email Address</label>
+        <input type="email" id="email-input" placeholder="you@college.edu" autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label for="password-input">Password</label>
+        <input type="password" id="password-input" placeholder="Enter your password" autocomplete="current-password">
+      </div>
+
+      <button class="login-btn" type="submit" id="login-btn">Sign In</button>
+    </form>
+
+    <p class="auth-footer">New student? <a href="/register">Create an account</a></p>
+
+    {% if show_demo_hint %}
+    <div class="hint-box">
+      <strong>Demo Login</strong> (after running the seed script):<br>
+      Student: student@demo.com / student123<br>
+      Admin: admin@demo.com / admin123
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/login.js"></script>
+</body>
+</html>

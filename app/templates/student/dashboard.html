@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="flex-between mb-24">
+  <div>
+    <div class="page-title" id="greeting" data-name="{{ user.full_name.split(' ')[0] }}">Hello 👋</div>
+    <div class="page-subtitle" id="today-date"></div>
+  </div>
+</div>
+
+<div class="welcome-banner">
+  <div>
+    <h2>Welcome back! Your hostel, your home.</h2>
+    <p>Everything you need is right here.</p>
+  </div>
+  <div class="room-badge">{% if student.room %}{{ student.room.code }}{% else %}No room yet{% endif %}</div>
+</div>
+
+<div class="quick-actions">
+  <a class="quick-btn" href="/student/complaints"><div class="quick-btn-icon">🛠️</div><div class="quick-btn-label">Raise Complaint</div></a>
+  <a class="quick-btn" href="/student/mess"><div class="quick-btn-icon">🍽️</div><div class="quick-btn-label">Mess Menu</div></a>
+  <a class="quick-btn" href="/student/notices"><div class="quick-btn-icon">📢</div><div class="quick-btn-label">Notices</div></a>
+  <a class="quick-btn" href="/assistant"><div class="quick-btn-icon">🤖</div><div class="quick-btn-label">Ask Assistant</div></a>
+</div>
+
+<div class="stats-grid mb-24">
+  <div class="stat-card"><div class="stat-card-icon">⏳</div><div class="stat-card-number">{{ pending }}</div><div class="stat-card-label">Pending Complaints</div></div>
+  <div class="stat-card"><div class="stat-card-icon">🔧</div><div class="stat-card-number">{{ in_progress }}</div><div class="stat-card-label">In Progress</div></div>
+  <div class="stat-card"><div class="stat-card-icon">✅</div><div class="stat-card-number">{{ resolved }}</div><div class="stat-card-label">Resolved</div></div>
+  <div class="stat-card"><div class="stat-card-icon">📢</div><div class="stat-card-number">{{ notice_count }}</div><div class="stat-card-label">Active Notices</div></div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🍽️ Today's Mess</span>
+      <span class="text-sm text-grey">{{ today_day }}</span>
+    </div>
+    <div class="card-body">
+      {% if today %}
+        <div class="meal-row"><div class="meal-time">🌅 Breakfast</div><div class="meal-item">{{ today.breakfast }}</div></div>
+        <div class="meal-row"><div class="meal-time">☀️ Lunch</div><div class="meal-item">{{ today.lunch }}</div></div>
+        <div class="meal-row"><div class="meal-time">🍪 Snacks</div><div class="meal-item">{{ today.snacks }}</div></div>
+        <div class="meal-row"><div class="meal-time">🌙 Dinner</div><div class="meal-item">{{ today.dinner }}</div></div>
+      {% else %}
+        <div class="empty-state"><div class="empty-icon">🍽️</div><div class="empty-text">The mess menu for today has not been added yet.</div></div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">📢 Latest Notices</span>
+      <a href="/student/notices" class="btn btn-outline btn-sm">View All</a>
+    </div>
+    <div class="card-body">
+      {% for n in latest_notices %}
+        <div class="meal-row" style="display:block">
+          <div class="item-title">{% if n.pinned %}📌 {% endif %}{{ n.title }}</div>
+          <div class="item-meta">{{ n.created_at | d }} · {{ n.posted_by }}</div>
+        </div>
+      {% else %}
+        <div class="empty-state"><div class="empty-icon">📢</div><div class="empty-text">No notices right now.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/student_dashboard.js"></script>{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="mb-24">
+  <div class="page-title">Admin Panel 🛡️</div>
+  <div class="page-subtitle">Manage all hostel operations from here</div>
+</div>
+
+<div class="stats-grid mb-24">
+  <div class="stat-card"><div class="stat-card-icon">👤</div><div class="stat-card-number">{{ numbers.total_students }}</div><div class="stat-card-label">Total Students</div></div>
+  <div class="stat-card"><div class="stat-card-icon">🏠</div><div class="stat-card-number">{{ numbers.total_rooms }}</div><div class="stat-card-label">Total Rooms</div></div>
+  <div class="stat-card"><div class="stat-card-icon">🛏️</div><div class="stat-card-number">{{ numbers.occupied_rooms }}</div><div class="stat-card-label">Occupied Rooms</div></div>
+  <div class="stat-card"><div class="stat-card-icon">⏳</div><div class="stat-card-number">{{ numbers.pending_complaints }}</div><div class="stat-card-label">Pending Complaints</div></div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><span class="card-title">📂 Complaints by Category</span></div>
+    <div class="card-body">
+      {% set colors = ['#e8a020', '#2563eb', '#2d9e5f', '#c1440e', '#9333ea', '#0891b2', '#64748b'] %}
+      {% for bar in bars %}
+      <div class="bar-row">
+        <div class="bar-label">{{ bar.name }}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:{{ bar.percent }}%;background:{{ colors[loop.index0 % 7] }}"></div></div>
+        <div class="bar-count">{{ bar.count }}</div>
+      </div>
+      {% else %}
+      <div class="empty-state"><div class="empty-icon">📂</div><div class="empty-text">No complaints yet.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-title">⚡ Recent Activity</span></div>
+    <div class="card-body">
+      {% for item in activity %}
+      <div class="activity-row">
+        <div class="activity-dot" style="background:{{ item.color }}"></div>
+        <div><div>{{ item.text }}</div><div class="activity-time">{{ item.time | dt }} UTC</div></div>
+      </div>
+      {% else %}
+      <div class="empty-state"><div class="empty-icon">⚡</div><div class="empty-text">Nothing has happened yet.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

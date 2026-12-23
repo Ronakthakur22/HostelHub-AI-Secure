@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block title %}Mess Menu{% endblock %}
+
+{% block content %}
+<div class="mb-24">
+  <div class="page-title">🍽️ Mess Menu</div>
+  <div class="page-subtitle">Weekly meal schedule — click a day to view</div>
+</div>
+
+<div class="day-tabs">
+  {% for m in menu %}
+  <a class="day-tab{% if m.day == today_day %} today-tab{% endif %}{% if m.day == selected_day %} active-tab{% endif %}"
+     href="/student/mess?day={{ m.day }}">{{ m.day }}{% if m.day == today_day %} (today){% endif %}</a>
+  {% endfor %}
+</div>
+
+{% if selected %}
+<div class="meal-grid">
+  <div class="meal-card"><div class="meal-card-title">🌅 Breakfast</div><div class="meal-card-text">{{ selected.breakfast }}</div></div>
+  <div class="meal-card"><div class="meal-card-title">☀️ Lunch</div><div class="meal-card-text">{{ selected.lunch }}</div></div>
+  <div class="meal-card"><div class="meal-card-title">🍪 Snacks</div><div class="meal-card-text">{{ selected.snacks }}</div></div>
+  <div class="meal-card"><div class="meal-card-title">🌙 Dinner</div><div class="meal-card-text">{{ selected.dinner }}</div></div>
+</div>
+
+<div class="week-summary-box">
+  <div class="week-summary-title">📅 Full Week at a Glance</div>
+  {% for m in menu %}
+  <div class="week-row"><div class="week-day">{{ m.day }}</div><div>{{ m.breakfast }} · {{ m.lunch }} · {{ m.dinner }}</div></div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">🍽️</div><div class="empty-text">The mess menu has not been added yet.</div></div>
+{% endif %}
+{% endblock %}

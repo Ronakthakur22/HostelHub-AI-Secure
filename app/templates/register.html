@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HostelHub - Register</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<div class="login-page">
+
+  <div class="left-panel">
+    <div class="brand">
+      <span class="brand-icon">🏠</span>
+      <span class="brand-name">HostelHub</span>
+    </div>
+    <h1 class="left-title">Join your hostel <br>community.</h1>
+    <p class="left-desc">
+      Create a student account to raise complaints, see the mess menu,
+      read notices and ask the assistant.
+      Room allocation is done by the hostel admin.
+    </p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-number">🛠️</div><div class="stat-label">Complaints</div></div>
+      <div class="stat-box"><div class="stat-number">🍽️</div><div class="stat-label">Mess menu</div></div>
+      <div class="stat-box"><div class="stat-number">📢</div><div class="stat-label">Notices</div></div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <h2 class="form-title">Create account</h2>
+    <p class="form-subtitle">Student registration</p>
+
+    <p id="error-msg" class="error-msg hidden" role="alert"></p>
+
+    <form class="login-form" id="register-form" novalidate>
+      <div class="form-group">
+        <label for="full-name">Full Name</label>
+        <input type="text" id="full-name" placeholder="e.g. Priya Sharma" autocomplete="name">
+      </div>
+
+      <div class="form-group">
+        <label for="email-input">Email Address</label>
+        <input type="email" id="email-input" placeholder="you@college.edu" autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label for="course">Course</label>
+        <input type="text" id="course" placeholder="e.g. B.Tech ECE">
+      </div>
+
+      <div class="form-group">
+        <label for="year">Year</label>
+        <select id="year" class="form-select">
+          {% for y in years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="contact">Contact Number (optional)</label>
+        <input type="text" id="contact" placeholder="10-digit mobile number" inputmode="numeric">
+      </div>
+
+      <div class="form-group">
+        <label for="password-input">Password</label>
+        <input type="password" id="password-input" placeholder="At least 8 characters" autocomplete="new-password">
+        <div class="field-help">Use letters and numbers.</div>
+      </div>
+
+      <button class="login-btn" type="submit" id="register-btn">Create Account</button>
+    </form>
+
+    <p class="auth-footer">Already registered? <a href="/">Sign in</a></p>
+  </div>
+
+</div>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/register.js"></script>
+</body>
+</html>

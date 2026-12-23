@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block title %}DB Reports{% endblock %}
+
+{% block content %}
+<div class="mb-24">
+  <div class="page-title">🗄️ Database Reports</div>
+  <div class="page-subtitle">Live SQL queries on the real data. The SQL is shown so you can learn from it.</div>
+</div>
+
+{% for r in reports %}
+<div class="card mb-24">
+  <div class="card-header">
+    <span class="card-title">{{ r.title }}</span>
+    <span class="badge badge-info">{{ r.concept }}</span>
+  </div>
+  <div class="card-body">
+    <p class="item-text" style="margin-bottom:12px">{{ r.explain }}</p>
+    <pre class="sql-box">{{ r.sql }}</pre>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>{% for col in r.columns %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in r.rows %}
+          <tr>{% for value in row %}<td>{{ value if value is not none else "—" }}</td>{% endfor %}</tr>
+          {% else %}
+          <tr><td colspan="{{ r.columns | length }}"><div class="empty-state"><div class="empty-text">This query returned no rows.</div></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="field-help">{{ r.rows | length }} row{% if r.rows | length != 1 %}s{% endif %}</div>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

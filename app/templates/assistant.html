@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block title %}Assistant{% endblock %}
+
+{% block content %}
+<div class="mb-24">
+  <div class="page-title">🤖 Hostel Assistant</div>
+  <div class="page-subtitle">Ask about hostel rules, mess menu, facilities, notices and complaints</div>
+</div>
+
+<div class="chat-suggestions">
+  {% if user.role == "admin" %}
+  <button class="filter-btn" type="button" data-suggest="How do I allocate a room to a student?">Allocating rooms</button>
+  <button class="filter-btn" type="button" data-suggest="When should a complaint be escalated?">Complaint escalation</button>
+  {% else %}
+  <button class="filter-btn" type="button" data-suggest="What is for dinner today?">Dinner today</button>
+  <button class="filter-btn" type="button" data-suggest="What is the guest policy?">Guest policy</button>
+  <button class="filter-btn" type="button" data-suggest="What is the status of my complaints?">My complaint status</button>
+  {% endif %}
+  <button class="filter-btn" type="button" data-suggest="How do I raise a complaint?">How to raise a complaint</button>
+</div>
+
+<div class="chat-box">
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Hello! I can answer questions using the hostel information you are allowed to see. What would you like to know?</div>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input class="form-input" id="chat-input" type="text" maxlength="500"
+           placeholder="Type your question..." autocomplete="off" aria-label="Your question">
+    <button class="btn btn-yellow" type="submit" id="chat-send">Send</button>
+  </form>
+</div>
+<p class="field-help" style="margin-top:10px">
+  Do not type passwords or other private details. Personal details like phone numbers and emails are hidden before the question is processed.
+</p>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/assistant.js"></script>{% endblock %}

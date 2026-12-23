@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+{% block title %}Students{% endblock %}
+
+{% block content %}
+<div class="flex-between mb-16">
+  <div>
+    <div class="page-title">All Students</div>
+    <div class="page-subtitle">{{ students | length }} student{% if students | length != 1 %}s{% endif %} shown</div>
+  </div>
+  <button class="btn btn-yellow" type="button" data-open-modal="add-student-modal">+ Add Student</button>
+</div>
+
+<form class="search-row" method="get" action="/admin/students">
+  <input class="search-bar" type="text" name="q" value="{{ q }}" maxlength="100" placeholder="🔍 Search by name, ID, room, or course...">
+  <button class="btn btn-dark" type="submit">Search</button>
+</form>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student</th><th>ID</th><th>Course & Year</th><th>Contact</th><th>Room</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td><strong>{{ s.user.full_name }}</strong><br><span class="text-sm text-grey">{{ s.user.email }}</span></td>
+          <td>{{ s.student_code }}</td>
+          <td>{{ s.course }}<br><span class="text-sm text-grey">{{ s.year }}</span></td>
+          <td>{{ s.contact or "—" }}</td>
+          <td>{% if s.room %}{{ s.room.code }}{% else %}<span class="text-grey">Not assigned</span>{% endif %}</td>
+          <td>
+            <button class="btn btn-outline btn-sm" type="button" data-edit-student
+              data-id="{{ s.id }}" data-name="{{ s.user.full_name }}" data-course="{{ s.course }}"
+              data-year="{{ s.year }}" data-contact="{{ s.contact or '' }}" data-room="{{ s.room.code if s.room else '' }}">Edit</button>
+            <button class="btn btn-danger btn-sm" type="button" data-delete-student
+              data-id="{{ s.id }}" data-name="{{ s.user.full_name }}">Remove</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6"><div class="empty-state"><div class="empty-icon">👤</div><div class="empty-text">No students found.</div></div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" id="add-student-modal">
+  <div class="modal-box">
+    <div class="modal-title">👤 Add New Student</div>
+    <p id="add-error" class="error-msg hidden" role="alert"></p>
+    <form id="add-student-form" novalidate>
+      <div class="form-group-page"><label class="form-label" for="new-name">Full Name *</label><input class="form-input" id="new-name" placeholder="e.g. Priya Sharma"></div>
+      <div class="form-group-page"><label class="form-label" for="new-email">Email *</label><input class="form-input" id="new-email" type="email" placeholder="student@college.edu"></div>
+      <div class="form-group-page"><label class="form-label" for="new-password">Starting Password *</label><input class="form-input" id="new-password" type="password" autocomplete="new-password"><div class="field-help">Tell the student to change it after the first login.</div></div>
+      <div class="form-group-page"><label class="form-label" for="new-course">Course *</label><input class="form-input" id="new-course" placeholder="e.g. B.Tech CSE"></div>
+      <div class="form-group-page"><label class="form-label" for="new-year">Year *</label>
+        <select class="form-select" id="new-year">{% for y in years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}</select></div>
+      <div class="form-group-page"><label class="form-label" for="new-contact">Contact Number</label><input class="form-input" id="new-contact" placeholder="10-digit number" inputmode="numeric"></div>
+      <div class="form-group-page"><label class="form-label" for="new-room">Assign Room</label>
+        <select class="form-select" id="new-room">
+          <option value="">-- No room yet --</option>
+          {% for r in rooms %}<option value="{{ r.code }}"{% if r.occupied >= r.capacity %} disabled{% endif %}>{{ r.code }} ({{ r.occupied }}/{{ r.capacity }} occupied{% if r.occupied >= r.capacity %} - full{% endif %})</option>{% endfor %}
+        </select></div>
+      <div class="modal-buttons">
+        <button class="btn btn-yellow" type="submit" style="flex:1">Add Student</button>
+        <button class="btn btn-outline" type="button" data-close-modal>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="edit-student-modal">
+  <div class="modal-box">
+    <div class="modal-title">✏️ Edit Student</div>
+    <p id="edit-error" class="error-msg hidden" role="alert"></p>
+    <form id="edit-student-form" novalidate>
+      <input type="hidden" id="edit-id">
+      <div class="form-group-page"><label class="form-label" for="edit-name">Full Name</label><input class="form-input" id="edit-name"></div>
+      <div class="form-group-page"><label class="form-label" for="edit-course">Course</label><input class="form-input" id="edit-course"></div>
+      <div class="form-group-page"><label class="form-label" for="edit-year">Year</label>
+        <select class="form-select" id="edit-year">{% for y in years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}</select></div>
+      <div class="form-group-page"><label class="form-label" for="edit-contact">Contact Number</label><input class="form-input" id="edit-contact" inputmode="numeric"></div>
+      <div class="form-group-page"><label class="form-label" for="edit-room">Room</label>
+        <select class="form-select" id="edit-room">
+          <option value="">-- No room --</option>
+          {% for r in rooms %}<option value="{{ r.code }}">{{ r.code }} ({{ r.occupied }}/{{ r.capacity }}{% if r.occupied >= r.capacity %} - full{% endif %})</option>{% endfor %}
+        </select></div>
+      <div class="modal-buttons">
+        <button class="btn btn-yellow" type="submit" style="flex:1">Save Changes</button>
+        <button class="btn btn-outline" type="button" data-close-modal>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/admin_students.js"></script>{% endblock %}

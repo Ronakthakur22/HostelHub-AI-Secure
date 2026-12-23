@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block title %}Notices{% endblock %}
+
+{% block content %}
+<div class="mb-24">
+  <div class="page-title">📢 Notice Board</div>
+  <div class="page-subtitle">Important announcements from hostel administration</div>
+</div>
+
+{% for n in notices %}
+<div class="item-card{% if n.pinned %} pinned{% endif %}">
+  <div class="item-head">
+    <div>
+      <div class="item-title">{% if n.pinned %}📌 {% endif %}{{ n.title }}</div>
+      <div class="item-meta">{{ n.created_at | d }} · Posted by {{ n.posted_by }}</div>
+    </div>
+  </div>
+  <div class="item-text">{{ n.body }}</div>
+</div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">📢</div><div class="empty-text">No notices have been posted yet.</div></div>
+{% endfor %}
+{% endblock %}

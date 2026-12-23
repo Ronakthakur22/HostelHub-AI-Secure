@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block title %}Mess Menu{% endblock %}
+
+{% block content %}
+<div class="mb-24">
+  <div class="page-title">🍽️ Edit Mess Menu</div>
+  <div class="page-subtitle">Change a day's meals and press Save on that row</div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Snacks</th><th>Dinner</th><th></th></tr></thead>
+      <tbody>
+        {% for m in menu %}
+        <tr data-day="{{ m.day }}">
+          <td><strong>{{ m.day }}</strong></td>
+          <td><input class="form-input" data-meal="breakfast" value="{{ m.breakfast }}" maxlength="200" aria-label="{{ m.day }} breakfast"></td>
+          <td><input class="form-input" data-meal="lunch" value="{{ m.lunch }}" maxlength="200" aria-label="{{ m.day }} lunch"></td>
+          <td><input class="form-input" data-meal="snacks" value="{{ m.snacks }}" maxlength="200" aria-label="{{ m.day }} snacks"></td>
+          <td><input class="form-input" data-meal="dinner" value="{{ m.dinner }}" maxlength="200" aria-label="{{ m.day }} dinner"></td>
+          <td><button class="btn btn-yellow btn-sm" type="button" data-save-day>Save</button></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6"><div class="empty-state"><div class="empty-icon">🍽️</div><div class="empty-text">No menu found. Run the seed script to add the demo menu.</div></div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/admin_mess.js"></script>{% endblock %}

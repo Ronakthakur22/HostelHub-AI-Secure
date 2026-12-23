@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HostelHub - Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Extra styles specific to this page only */
+
+    /* The dark welcome banner at the top */
+    .welcome-banner {
+      background-color: var(--dark);
+      border-radius: 18px;
+      padding: 26px 30px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .welcome-banner h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .welcome-banner p {
+      font-size: 14px;
+      color: rgba(255,252,242,0.5);
+    }
+
+    /* The room number badge on the right of banner */
+    .room-badge {
+      background-color: var(--yellow);
+      color: var(--dark);
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 10px 22px;
+      border-radius: 12px;
+    }
+
+    /* Quick action buttons row */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .quick-btn {
+      background-color: white;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--dark);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: block; /* block = takes full width of grid cell */
+    }
+
+    .quick-btn:hover {
+      border-color: var(--yellow);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .quick-btn-icon  { font-size: 28px; margin-bottom: 8px; }
+    .quick-btn-label { font-size: 13px; font-weight: 500; }
+
+    /* Meal row inside today's mess card */
+    .meal-row {
+      display: flex;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .meal-row:last-child { border-bottom: none; }
+
+    .meal-time {
+      width: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-grey);
+      flex-shrink: 0; /* don't shrink */
+    }
+
+    .meal-item { font-size: 14px; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<!-- ========== PAGE LAYOUT ========== -->
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-brand">
+      <span class="sidebar-brand-icon">🏠</span>
+      <span class="sidebar-brand-name">HostelHub</span>
+    </div>
+
+    <!-- Navigation label -->
+    <div class="sidebar-section-label">Menu</div>
+
+    <!-- Nav links -->
+    <!-- class="active" highlights the current page link -->
+    <a class="nav-link active" href="student-dashboard.html">
+      <span class="nav-icon">📊</span> Dashboard
+    </a>
+    <a class="nav-link" href="complaints.html">
+      <span class="nav-icon">🛠️</span> My Complaints
+    </a>
+    <a class="nav-link" href="mess.html">
+      <span class="nav-icon">🍽️</span> Mess Menu
+    </a>
+    <a class="nav-link" href="notices.html">
+      <span class="nav-icon">📢</span> Notices
+    </a>
+
+    <!-- User info at bottom of sidebar -->
+    <div class="sidebar-footer">
+      <div class="user-info-box">
+        <!-- JS will fill these with logged-in user's info -->
+        <div class="user-avatar" id="sidebar-avatar">RS</div>
+        <div>
+          <div class="user-name" id="sidebar-name">Loading...</div>
+          <div class="user-role" id="sidebar-role">Student</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">Sign Out</button>
+    </div>
+
+  </aside>
+  <!-- end sidebar -->
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- Page header -->
+    <div class="flex-between mb-24">
+      <div>
+        <!-- JS fills these -->
+        <div class="page-title" id="greeting">Good morning 👋</div>
+        <div class="page-subtitle" id="today-date">Loading...</div>
+      </div>
+    </div>
+
+    <!-- Welcome banner -->
+    <div class="welcome-banner">
+      <div>
+        <h2>Welcome back! Your hostel, your home.</h2>
+        <p>Everything you need is right here.</p>
+      </div>
+      <!-- JS fills this room number -->
+      <div class="room-badge" id="my-room-number">—</div>
+    </div>
+
+    <!-- Quick action buttons -->
+    <div class="quick-actions">
+      <a class="quick-btn" href="complaints.html">
+        <div class="quick-btn-icon">🛠️</div>
+        <div class="quick-btn-label">Raise Complaint</div>
+      </a>
+      <a class="quick-btn" href="mess.html">
+        <div class="quick-btn-icon">🍽️</div>
+        <div class="quick-btn-label">Mess Menu</div>
+      </a>
+      <a class="quick-btn" href="notices.html">
+        <div class="quick-btn-icon">📢</div>
+        <div class="quick-btn-label">Notices</div>
+      </a>
+      <a class="quick-btn" href="#">
+        <div class="quick-btn-icon">🛏️</div>
+        <div class="quick-btn-label">My Room</div>
+      </a>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-grid mb-24">
+      <div class="stat-card">
+        <div class="stat-card-icon">⏳</div>
+        <div class="stat-card-number" id="stat-pending">0</div>
+        <div class="stat-card-label">Pending Complaints</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">✅</div>
+        <div class="stat-card-number" id="stat-resolved">0</div>
+        <div class="stat-card-label">Resolved</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">📢</div>
+        <div class="stat-card-number" id="stat-notices">0</div>
+        <div class="stat-card-label">Active Notices</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">🍽️</div>
+        <div class="stat-card-number">4</div>
+        <div class="stat-card-label">Meals Today</div>
+      </div>
+    </div>
+
+    <!-- Two column grid -->
+    <div class="grid-2">
+
+      <!-- Today's Mess Card -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🍽️ Today's Mess</span>
+          <!-- JS fills the day name -->
+          <span id="today-day" style="font-size:13px;color:var(--text-grey)"></span>
+        </div>
+        <div class="card-body" id="today-mess">
+          <!-- JS fills this section -->
+          Loading...
+        </div>
+      </div>
+
+      <!-- Recent Notices Card -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📢 Latest Notices</span>
+          <a href="notices.html" class="btn btn-outline btn-sm">View All</a>
+        </div>
+        <div class="card-body" id="recent-notices">
+          <!-- JS fills this section -->
+          Loading...
+        </div>
+      </div>
+
+    </div>
+    <!-- end grid-2 -->
+
+  </main>
+  <!-- end main-content -->
+
+</div>
+<!-- end dashboard-layout -->
+
+<!-- Toast notification element -->
+<div class="toast" id="toast"></div>
+
+<!-- Load data first, then app logic -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // Run this when the page loads
+  // This is called from app.js and fills all the data on this page
+  loadStudentDashboard();
+</script>
+
+</body>
+</html>

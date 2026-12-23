@@ -1,0 +1,13 @@
+{# small reusable pieces (like functions for HTML) #}
+
+{% macro status_badge(status) %}
+  {% if status == "Resolved" %}<span class="badge badge-resolved">✅ Resolved</span>
+  {% elif status == "In Progress" %}<span class="badge badge-progress">🔧 In Progress</span>
+  {% else %}<span class="badge badge-pending">⏳ Pending</span>{% endif %}
+{% endmacro %}
+
+{% macro priority_badge(priority) %}
+  {% if priority == "High" %}<span class="badge badge-high">🔴 High</span>
+  {% elif priority == "Low" %}<span class="badge badge-low">🟢 Low</span>
+  {% else %}<span class="badge badge-medium">🟡 Medium</span>{% endif %}
+{% endmacro %}

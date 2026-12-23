@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- DOCTYPE tells the browser: "this is an HTML5 page" -->
+
+<html lang="en">
+<!-- lang="en" tells the browser the page is in English -->
+
+<head>
+  <!-- HEAD section = things the user does NOT see directly -->
+  <!-- It contains settings, title, and links to CSS -->
+
+  <meta charset="UTF-8">
+  <!-- This makes sure special characters like ₹ show correctly -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- This makes the page look good on mobile phones too -->
+
+  <title>HostelHub - Login</title>
+  <!-- This is the text that shows on the browser tab -->
+
+  <link rel="stylesheet" href="style.css">
+  <!-- This connects our CSS file to this HTML page -->
+  <!-- rel="stylesheet" means "this file is a CSS file" -->
+
+</head>
+
+<body>
+  <!-- BODY section = everything the user SEES on the page -->
+
+  <!-- ========== MAIN LOGIN BOX ========== -->
+  <!-- We wrap everything in a div so we can center it with CSS -->
+  <div class="login-page">
+    <!-- class="login-page" lets us style this div in CSS -->
+
+    <!-- LEFT SIDE - the dark panel with project info -->
+    <div class="left-panel">
+
+      <!-- Project logo and name -->
+      <div class="brand">
+        <span class="brand-icon">🏠</span>
+        <!-- This span holds just the house emoji -->
+
+        <span class="brand-name">HostelHub</span>
+        <!-- This span holds the project name -->
+      </div>
+
+      <!-- Tagline text -->
+      <h1 class="left-title">
+        Manage your hostel <br>
+        <!-- br = line break, moves text to next line -->
+        the smart way.
+      </h1>
+
+      <p class="left-desc">
+        One platform for students and admins to handle
+        rooms, complaints, mess, and notices.
+      </p>
+
+      <!-- 3 small stat boxes at the bottom of left panel -->
+      <div class="stats-row">
+
+        <div class="stat-box">
+          <div class="stat-number">120</div>
+          <!-- This is the big number -->
+          <div class="stat-label">Students</div>
+          <!-- This is the small label below -->
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Resolved</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-number">4.8★</div>
+          <div class="stat-label">Rating</div>
+        </div>
+
+      </div>
+      <!-- end stats-row -->
+
+    </div>
+    <!-- end left-panel -->
+
+
+    <!-- RIGHT SIDE - the white login form -->
+    <div class="right-panel">
+
+      <h2 class="form-title">Welcome back 👋</h2>
+      <p class="form-subtitle">Sign in to your account</p>
+
+      <!-- ROLE SELECTOR - Student or Admin buttons -->
+      <div class="role-buttons">
+
+        <!-- When clicked, this button runs the selectRole() function -->
+        <!-- id="btn-student" lets JavaScript find this button -->
+        <button id="btn-student" class="role-btn active"
+          onclick="selectRole('student')">
+          🎓 Student
+        </button>
+
+        <button id="btn-admin" class="role-btn"
+          onclick="selectRole('admin')">
+          🛡️ Admin
+        </button>
+
+      </div>
+      <!-- end role-buttons -->
+
+      <!-- ERROR MESSAGE - hidden by default, shown when login fails -->
+      <!-- style="display:none" means hidden -->
+      <p id="error-msg" class="error-msg" style="display:none">
+        ❌ Wrong email or password. Try again.
+      </p>
+
+      <!-- LOGIN FORM -->
+      <!-- We use div instead of form tag to keep things simple -->
+      <div class="login-form">
+
+        <!-- EMAIL FIELD -->
+        <div class="form-group">
+          <!-- form-group wraps the label + input together -->
+
+          <label for="email-input">Email Address</label>
+          <!-- for="email-input" connects this label to the input below -->
+          <!-- When you click the label, the input gets focused -->
+
+          <input
+            type="email"
+            id="email-input"
+            placeholder="you@college.edu"
+          >
+          <!-- type="email" makes the keyboard show @ on mobile -->
+          <!-- id="email-input" lets JavaScript read what user typed -->
+          <!-- placeholder = grey hint text inside the input -->
+        </div>
+
+        <!-- PASSWORD FIELD -->
+        <div class="form-group">
+          <label for="password-input">Password</label>
+          <input
+            type="password"
+            id="password-input"
+            placeholder="Enter your password"
+          >
+          <!-- type="password" hides the text as dots -->
+        </div>
+
+        <!-- LOGIN BUTTON -->
+        <button class="login-btn" onclick="handleLogin()">
+          Sign In →
+        </button>
+        <!-- onclick="handleLogin()" runs the JS function when clicked -->
+
+      </div>
+      <!-- end login-form -->
+
+      <!-- DEMO CREDENTIALS HINT BOX -->
+      <div class="hint-box">
+        <strong>Demo Login:</strong><br>
+        Student: student@demo.com / student123<br>
+        Admin: admin@demo.com / admin123
+      </div>
+
+    </div>
+    <!-- end right-panel -->
+
+  </div>
+  <!-- end login-page -->
+
+
+  <!-- JAVASCRIPT FILES -->
+  <!-- Always put script tags at the BOTTOM of body -->
+  <!-- This makes sure HTML loads first, then JS runs -->
+
+  <script src="data.js"></script>
+  <!-- data.js has all our fake data (students, rooms, etc.) -->
+
+  <script src="app.js"></script>
+  <!-- app.js has all our functions (login, etc.) -->
+
+</body>
+</html>
